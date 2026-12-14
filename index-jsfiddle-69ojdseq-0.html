@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School tours — trips for students</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#ffffff;
+  --ink:#14201f;
+  --muted:#5b6866;
+  --line:#e4e8e7;
+  --line-strong:#c9d2d0;
+  --accent:#0f6b63;
+  --tint:#eef4f3;
+  --soft:#f5f8f7;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Onest',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.82}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+
+/* header */
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+.nav a[aria-current="page"]{color:var(--accent);font-weight:600}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:500 16px/1 inherit;font-family:inherit;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-lg{min-height:52px;padding:0 28px}
+
+/* type */
+.eyebrow{font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2.section-title{font-size:clamp(28px,3.4vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:560px}
+
+/* hero */
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:88px;padding-bottom:88px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;padding-top:8px}
+.included{flex:1 1 360px;min-width:0;background:var(--tint);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.included h2{font-size:20px;font-weight:600}
+.included ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.included li{padding-bottom:16px;border-bottom:1px solid #d5e0de;display:flex;flex-direction:column;gap:2px}
+.included li:last-child{padding-bottom:0;border-bottom:0}
+.included strong{font-size:16px;font-weight:600}
+.included span{font-size:15px;color:#52605d}
+
+/* sections */
+.section .wrap{padding-top:72px;padding-bottom:88px;display:flex;flex-direction:column;gap:48px}
+.band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band .wrap{padding-top:80px;padding-bottom:80px}
+.cols{display:flex;flex-wrap:wrap;gap:40px 32px}
+.col{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.col.ruled{border-top:1px solid var(--line-strong);padding-top:20px}
+.col h3{font-size:20px;font-weight:600}
+.col p{font-size:16px;line-height:1.6;color:var(--muted)}
+.step-label{font-size:15px;font-weight:600;color:var(--accent)}
+.steps{gap:40px 48px}
+.steps .col{flex-basis:260px;gap:12px}
+.steps h3{font-size:22px}
+
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding-top:88px;padding-bottom:88px}
+.cta-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+
+/* directions */
+.page-intro .wrap{padding-top:80px;padding-bottom:48px;display:flex;flex-direction:column;gap:20px}
+.page-intro h1{font-size:clamp(34px,4.6vw,52px);line-height:1.1;max-width:720px}
+.cards .wrap{display:flex;flex-wrap:wrap;gap:24px;padding-bottom:88px}
+.card{flex:1 1 320px;min-width:0;border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.card .tag{font-size:13px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.card h2{font-size:24px;line-height:1.2;font-weight:600}
+.card p{font-size:16px;line-height:1.6;color:var(--muted)}
+.card .meta{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:15px}
+.card .meta span:first-child{color:var(--muted)}
+.card .meta span:last-child{font-weight:600}
+
+/* contacts */
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:56px 64px;padding-top:80px;padding-bottom:96px}
+.contact-info{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:32px}
+.contact-head{display:flex;flex-direction:column;gap:20px}
+.contact-list{margin:0;display:flex;flex-direction:column;gap:20px}
+.contact-list div{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.contact-list dt{font-size:14px;color:var(--muted)}
+.contact-list dd{margin:0;font-weight:600}
+.form{flex:1 1 400px;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.form h2{font-size:22px;font-weight:600}
+.field{display:flex;flex-direction:column;gap:6px;flex:1 1 140px;min-width:0}
+.field label{font-size:14px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--ink);font:16px/1.5 inherit;font-family:inherit}
+.field input,.field select{height:48px}
+.field textarea{padding:12px 14px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.form .btn{height:52px;width:100%}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-top:40px;padding-bottom:48px;font-size:15px;color:var(--muted)}
+.site-footer strong{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-start}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+  </style>
+
+  
+</head>
+<body>
+  <header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#home">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.5" stroke="#0F6B63" stroke-width="1.5"/><path d="M7 18 L12 11 L15.5 15.5 L18 12.5 L21 18 Z" stroke="#0F6B63" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span>Шкільні туристи</span>
+    </a>
+    <nav class="nav" aria-label="Основна навігація">
+      <a href="#home">Головна</a>
+      <a href="#directions">Напрямки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+</header>
+
+<main data-page="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="eyebrow">Туристичне агентство для шкіл</span>
+        <h1>Шкільні поїздки, у яких спокійно і вчителям, і батькам</h1>
+        <p class="lead">Організовуємо екскурсійні тури та виїзди для класів і шкіл: від одного дня до тижня. Беремо на себе маршрут, транспорт, проживання та супровід.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directions">Обрати напрямок</a>
+          <a class="btn btn-ghost" href="#contacts">Зв’язатися з нами</a>
+        </div>
+      </div>
+      <aside class="included">
+        <h2>У кожну поїздку входить</h2>
+        <ul>
+          <li><strong>Транспорт</strong><span>Комфортний автобус для груп і досвідчений водій</span></li>
+          <li><strong>Проживання і харчування</strong><span>Розміщення групами та харчування за програмою</span></li>
+          <li><strong>Супровід</strong><span>Відповідальний від агентства на всю поїздку</span></li>
+          <li><strong>Страхування</strong><span>Поліс на кожного учасника групи</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Чому школи обирають нас</h2>
+      <div class="cols">
+        <div class="col ruled"><h3>Безпека передусім</h3><p>Узгоджуємо маршрут, перевіряємо транспорт і місця проживання. Керівник групи на зв’язку з нами протягом усієї поїздки.</p></div>
+        <div class="col ruled"><h3>Програма під вік</h3><p>Для початкової, середньої та старшої школи складаємо різні екскурсії й підбираємо свій темп.</p></div>
+        <div class="col ruled"><h3>Зрозумілий кошторис</h3><p>Вартість на одного учня фіксуємо в договорі. Без доплат на місці.</p></div>
+        <div class="col ruled"><h3>Документи беремо на себе</h3><p>Готуємо договір, списки групи та інформацію для батьків.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2 class="section-title">Як організувати поїздку</h2>
+      <div class="cols steps">
+        <div class="col"><span class="step-label">Крок 1</span><h3>Залиште заявку</h3><p>Вкажіть клас, кількість учнів і бажані дати.</p></div>
+        <div class="col"><span class="step-label">Крок 2</span><h3>Отримайте програму</h3><p>Підберемо маршрут і надішлемо програму з розрахунком вартості.</p></div>
+        <div class="col"><span class="step-label">Крок 3</span><h3>Підпишіть договір</h3><p>Після погодження оформлюємо документи й готуємо групу до виїзду.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-text">
+        <h2 class="section-title">Плануєте поїздку для класу?</h2>
+        <p class="lead">Напишіть нам, і ми запропонуємо варіанти маршруту та орієнтовну вартість.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="#contacts">Залишити заявку</a>
+    </div>
+  </section>
+</main>
+
+<main data-page="directions">
+  <section class="page-intro">
+    <div class="wrap">
+      <span class="eyebrow">Напрямки</span>
+      <h1>Куди можна поїхати з класом</h1>
+      <p class="lead">Оберіть готовий маршрут або разом із нами скоригуйте його під вік учнів, тривалість і бюджет.</p>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="wrap">
+      <article class="card">
+        <span class="tag">Природа</span>
+        <h2>Карпати</h2>
+        <p>Гірські стежки, водоспади та озера. Піші маршрути підбираємо за віком і підготовкою групи.</p>
+        <div class="meta"><span>Тривалість: 7 діб</span><span>Від [1000] грн на учня</span></div>
+      </article>
+      <article class="card">
+        <span class="tag">Історія та архітектура</span>
+        <h2>Львів</h2>
+        <p>Старе місто, музеї, оглядові майданчики. Екскурсії з гідом і час для самостійних завдань.</p>
+        <div class="meta"><span>Тривалість: 5 діб</span><span>Від 500 грн на учня</span></div>
+      </article>
+      <article class="card">
+        <span class="tag">Фортеці та каньйони</span>
+        <h2>Кам’янець-Подільський</h2>
+        <p>Середньовічна фортеця, старе місто та каньйон річки Смотрич. Добре підходить для уроків історії просто неба.</p>
+        <div class="meta"><span>Тривалість: 5 діб</span><span>Від 1500 грн на учня</span></div>
+      </article>
+      <article class="card">
+        <span class="tag">Столиця</span>
+        <h2>Київ</h2>
+        <p>Музеї, лаври, парки та науково-освітні центри. Програму збираємо під предмети, які вивчає клас.</p>
+        <div class="meta"><span>Тривалість: 3 доби</span><span>Від 1000 грн на учня</span></div>
+      </article>
+      <article class="card">
+        <span class="tag">Замки та відпочинок</span>
+        <h2>Закарпаття</h2>
+        <p>Замки, термальні басейни та гірські пейзажі. Підходить для вихідних поїздок і канікул.</p>
+        <div class="meta"><span>Тривалість: 10</span><span>Від 2500 грн на учня</span></div>
+      </article>
+      <article class="card">
+        <span class="tag">Ближче до дому</span>
+        <h2>Одноденні екскурсії</h2>
+        <p>Музеї, заповідники та підприємства у вашому регіоні. Виїзд зранку, повернення ввечері того ж дня.</p>
+        <div class="meta"><span>Тривалість: 1 день</span><span>Від 250 грн на учня</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap">
+      <div class="cta-text">
+        <h2 class="section-title">Не знайшли потрібний маршрут?</h2>
+        <p class="lead">Складемо індивідуальну програму під ваш клас, дати та бюджет.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="#contacts">Залишити заявку</a>
+    </div>
+  </section>
+</main>
+
+<main class="contact" data-page="contacts">
+  <div class="wrap">
+    <div class="contact-info">
+      <div class="contact-head">
+        <span class="eyebrow">Контакти</span>
+        <h1 style="font-size:clamp(34px,4.6vw,52px);line-height:1.1">Розкажіть про ваш клас</h1>
+        <p class="lead">Залиште заявку або зателефонуйте. Ми зв’яжемося з вами, уточнимо деталі та запропонуємо програму.</p>
+      </div>
+      <dl class="contact-list">
+        <div><dt>Телефон</dt><dd>+380992495294</dd></div>
+        <div><dt>Електронна пошта</dt><dd>pankov@severinschool40.ukr.education</dd></div>
+        <div><dt>Адреса офісу</dt><dd>Сумська область, місто Суми</dd></div>
+        <div><dt>Години роботи</dt><dd>8:00-20:00</dd></div>
+      </dl>
+    </div>
+
+    <!-- Щоб форма працювала, підставте свою адресу в action
+         (mailto відкриє поштову програму) або адресу сервісу
+         форм, наприклад Formspree: action="https://formspree.io/f/XXXX" method="post" -->
+    <form class="form" action="mailto:pankov@severinschool40.ukr.education
+.COM" method="post" enctype="text/plain">
+      <h2>Заявка на поїздку</h2>
+      <div class="field" style="flex:none">
+        <label for="f-name">Ім’я</label>
+        <input id="f-name" name="name" type="text" placeholder="Як до вас звертатися" required>
+      </div>
+      <div class="field" style="flex:none">
+        <label for="f-phone">Телефон</label>
+        <input id="f-phone" name="phone" type="tel" placeholder="+380" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-class">Клас</label>
+          <input id="f-class" name="class" type="text" placeholder="Наприклад, 7-Б">
+        </div>
+        <div class="field">
+          <label for="f-count">Кількість учнів</label>
+          <input id="f-count" name="students" type="text" inputmode="numeric" placeholder="Наприклад, 25">
+        </div>
+      </div>
+      <div class="field" style="flex:none">
+        <label for="f-dest">Напрямок</label>
+        <select id="f-dest" name="destination">
+          <option>Ще не визначилися</option>
+          <option>Карпати</option>
+          <option>Львів</option>
+          <option>Кам’янець-Подільський</option>
+          <option>Київ</option>
+          <option>Закарпаття</option>
+          <option>Одноденна екскурсія</option>
+        </select>
+      </div>
+      <div class="field" style="flex:none">
+        <label for="f-msg">Побажання</label>
+        <textarea id="f-msg" name="message" rows="4" placeholder="Бажані дати, бюджет, особливі умови"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">Надіслати заявку</button>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong>Шкільні туристи</strong>+380992495294 · pankov@severinschool40.ukr.education</div>
+    <nav aria-label="Нижня навігація">
+      <a href="#home">Головна</a>
+      <a href="#directions">Напрямки</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </div>
+</footer>
+
+
+  <script>
+    const pages = ['home', 'directions', 'contacts'];
+const titles = {
+  home: 'Шкільні туристи — поїздки для школярів',
+  directions: 'Напрямки — Шкільні туристи',
+  contacts: 'Контакти — Шкільні туристи'
+};
+
+function showPage() {
+  let page = location.hash.slice(1);
+  if (!pages.includes(page)) page = 'home';
+
+  document.querySelectorAll('main[data-page]').forEach(function (m) {
+    m.hidden = m.dataset.page !== page;
+  });
+
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    if (a.getAttribute('href') === '#' + page) {
+      a.setAttribute('aria-current', 'page');
+    } else {
+      a.removeAttribute('aria-current');
+    }
+  });
+
+  document.title = titles[page];
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', showPage);
+showPage();
+  </script>
+</body>
+</html>
